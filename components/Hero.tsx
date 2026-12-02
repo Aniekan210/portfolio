@@ -61,7 +61,7 @@ export function Hero() {
         </Magnetic>
         <Magnetic>
           <Link
-            href="https://drive.google.com/file/d/1In_-dmSrwTmFYOvHgQUVKVO_CepgtnbY/view?usp=sharing"
+            href="https://drive.google.com/file/d/1JtX4msCCLc-HYQcoJDdNuFcmNqKl-5-r/view?usp=sharing"
             target="_blank"
             className="inline-block px-9 py-4 border border-ink font-bold uppercase tracking-wide text-sm transition-colors duration-200 hover:bg-ink hover:text-white active:scale-95"
           >
