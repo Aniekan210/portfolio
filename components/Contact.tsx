@@ -26,7 +26,7 @@ export function Contact() {
             Email me
           </Link>
         </Magnetic>
-        <div className="mt-10 flex justify-center gap-8">
+        {/* <div className="mt-10 flex justify-center gap-8">
           <AnimatedLink
             href="https://github.com/Aniekan210"
             target="_blank"
@@ -48,7 +48,7 @@ export function Contact() {
           >
             Blog
           </AnimatedLink>
-        </div>
+        </div> */}
       </div>
     </section>
   );

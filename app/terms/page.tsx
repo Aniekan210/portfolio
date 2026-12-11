@@ -4,6 +4,17 @@ import { ArrowLeft } from "lucide-react";
 
 const lastUpdated = "September 2026";
 
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Terms of Service",
+  description:
+    "Terms of service for websites and applications by Aniekanabasi Ekarika.",
+  alternates: {
+    canonical: "/terms",
+  },
+};
+
 export default function TermsOfServicePage() {
   return (
     <div className="min-h-screen flex flex-col">

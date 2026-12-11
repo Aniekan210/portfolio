@@ -15,9 +15,10 @@ export function About() {
           className="relative aspect-[4/5] w-full max-w-[260px] md:max-w-[300px] shrink-0 border border-ink/10"
         >
           <Image
-            src="/images/mypic.jpeg"
-            alt="Aniekan Ekarika"
+            src="/images/aniekanabasi-ekarika-portrait.jpeg"
+            alt="Portrait of Aniekanabasi Ekarika"
             fill
+            sizes="(max-width: 767px) 260px, 300px"
             className="object-cover grayscale"
           />
         </motion.div>

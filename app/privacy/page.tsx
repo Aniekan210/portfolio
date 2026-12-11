@@ -4,6 +4,17 @@ import { ArrowLeft } from "lucide-react";
 
 const lastUpdated = "September 2026";
 
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Privacy Policy",
+  description:
+    "Privacy policy for websites and applications by Aniekanabasi Ekarika.",
+  alternates: {
+    canonical: "/privacy",
+  },
+};
+
 export default function PrivacyPolicyPage() {
   return (
     <div className="min-h-screen flex flex-col">

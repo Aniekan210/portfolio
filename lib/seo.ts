@@ -17,7 +17,7 @@ export const homepageJsonLd = {
       description:
         "Software engineering student at the University of New Brunswick building full-stack applications and software systems.",
       url: `${SITE_URL}/`,
-      image: `${SITE_URL}/images/mypic.jpeg`,
+      image: `${SITE_URL}/images/aniekanabasi-ekarika-portrait.jpeg`,
       sameAs: [
         "https://github.com/Aniekan210",
         "https://linkedin.com/in/aniekanabasiekarika",

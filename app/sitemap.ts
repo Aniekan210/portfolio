@@ -12,6 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     {
       url: `${SITE_URL}/`,
+      images: [`${SITE_URL}/images/aniekanabasi-ekarika-portrait.jpeg`],
     },
     {
       url: `${SITE_URL}/projects`,
