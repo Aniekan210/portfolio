@@ -4,6 +4,8 @@ import { ArrowLeft } from "lucide-react";
 
 const lastUpdated = "October 2026";
 
+//u[date]
+
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
