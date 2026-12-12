@@ -2,7 +2,7 @@ import { Footer } from "@/components/Footer";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 
-const lastUpdated = "September 2026";
+const lastUpdated = "October 2026";
 
 import type { Metadata } from "next";
 
