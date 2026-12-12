@@ -1,31 +1,25 @@
-"use client";
-import { motion } from "framer-motion";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import type { Project } from "@/types/project";
+import type { ProjectSummary } from "@/types/project";
+import { ProjectCardAnimation } from "./ProjectCardAnimation";
 
 export function ProjectCard({
   project,
   index,
+  animate = true,
 }: {
-  project: Project;
+  project: ProjectSummary;
   index: number;
+  animate?: boolean;
 }) {
   const num = String(index + 1).padStart(2, "0");
 
-  return (
-    <motion.div
-      className="h-full"
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.5, delay: index * 0.08 }}
-    >
+  const card = (
       <Link
         href={`/projects/${project.slug}`}
         className="group relative flex h-full flex-col border border-ink/10 hover:border-ink p-9 md:p-10 text-center transition-colors duration-300 overflow-hidden"
       >
-        <span className="absolute inset-0 bg-ink translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-[cubic-bezier(0.65,0,0.35,1)]" />
+        <span className="absolute inset-0 bottom-[-1] bg-ink translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-[cubic-bezier(0.65,0,0.35,1)]" />
 
         <div className="relative z-10 flex h-full flex-col items-center transition-colors duration-500 group-hover:text-white">
           <span className="text-xs font-bold tracking-[0.25em] text-ink/40 group-hover:text-white/50 transition-colors duration-500 mb-7">
@@ -56,6 +50,7 @@ export function ProjectCard({
           </div>
         </div>
       </Link>
-    </motion.div>
   );
+
+  return animate ? <ProjectCardAnimation index={index}>{card}</ProjectCardAnimation> : card;
 }

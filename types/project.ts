@@ -1,12 +1,15 @@
 import type { Document } from "@contentful/rich-text-types";
 
-export interface Project {
+export interface ProjectSummary {
   id: string;
-  numericId: number;
   slug: string;
   title: string;
   shortDescription: string;
   techStack: string; // used as-is, no splitting
+}
+
+export interface Project extends ProjectSummary {
+  numericId: number;
   liveLink?: string;
   githubLink?: string;
   roleDescription?: string;
@@ -19,4 +22,7 @@ export interface Project {
   whatILearnt?: Document;
   inTheEnd?: Document;
   whatsNext?: Document;
+  relatedProjects?: ProjectSummary[];
+  devtoLink?: string;
+  updates?: Document;
 }

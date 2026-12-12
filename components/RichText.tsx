@@ -1,14 +1,33 @@
 import { documentToReactComponents } from "@contentful/rich-text-react-renderer";
 import { BLOCKS, INLINES } from "@contentful/rich-text-types";
-import type { Document } from "@contentful/rich-text-types";
-import Image from "next/image";
+import type { Document, TopLevelBlock } from "@contentful/rich-text-types";
+import type { Options } from "@contentful/rich-text-react-renderer";
 import Link from "next/link";
+import { getContentfulMedia } from "@/lib/contentful-media";
+import { InlineMedia } from "./InlineMedia";
 
-export function RichText({ content }: { content: Document }) {
+const headings = [BLOCKS.HEADING_1, BLOCKS.HEADING_2, BLOCKS.HEADING_3, BLOCKS.HEADING_4, BLOCKS.HEADING_5, BLOCKS.HEADING_6];
+const nestedTags = ["h3", "h4", "h5", "h6"] as const;
+
+function updateHeadings(content: TopLevelBlock[]): Options["renderNode"] {
+  const firstLevel = headings.findIndex((heading) => content.some((node) => node.nodeType === heading));
+  if (firstLevel === -1) return {};
+  return Object.fromEntries(headings.map((heading, index) => {
+    const Tag = nestedTags[Math.min(3, Math.max(0, index - firstLevel))];
+    return [heading, (_, children) => (
+      <Tag className={`mb-3 mt-6 first:mt-0 font-black tracking-tight ${Tag === "h3" ? "text-xl" : "text-base"}`}>
+        {children}
+      </Tag>
+    )];
+  }) satisfies [BLOCKS, NonNullable<Options["renderNode"]>[string]][]);
+}
+
+export function RichText({ content, nestedHeadings = false }: { content: Document; nestedHeadings?: boolean }) {
   return (
     <div className="prose prose-neutral max-w-none prose-headings:font-black prose-a:underline">
       {documentToReactComponents(content, {
         renderNode: {
+          ...(nestedHeadings ? updateHeadings(content.content) : {}),
           [BLOCKS.PARAGRAPH]: (_, children) => (
             <p className="mb-6 last:mb-0">{children}</p>
           ),
@@ -24,28 +43,18 @@ export function RichText({ content }: { content: Document }) {
           [BLOCKS.LIST_ITEM]: (_, children) => <li>{children}</li>,
 
           [BLOCKS.EMBEDDED_ASSET]: (node) => {
-            const { url, title, width, height } = node.data.target.fields.file
-              ? {
-                  url: `https:${node.data.target.fields.file.url}`,
-                  title: node.data.target.fields.title,
-                  width:
-                    node.data.target.fields.file.details.image?.width || 1200,
-                  height:
-                    node.data.target.fields.file.details.image?.height || 800,
-                }
-              : { url: "", title: "", width: 1200, height: 800 };
-
-            if (!url) return null;
-
-            return (
-              <Image
-                src={url}
-                alt={title || ""}
-                width={width}
-                height={height}
-                className="rounded-lg my-6"
-              />
-            );
+            const media = getContentfulMedia(node.data?.target);
+            if (!media) return null;
+            if (media.kind === "file") {
+              return (
+                <p className="my-6">
+                  <a href={media.url} target="_blank" rel="noopener noreferrer">
+                    {media.title ? `Open ${media.title}` : "Open original attachment"}
+                  </a>
+                </p>
+              );
+            }
+            return <InlineMedia media={media} />;
           },
 
           [INLINES.HYPERLINK]: (node, children) => (

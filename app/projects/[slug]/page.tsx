@@ -1,8 +1,9 @@
 import { getProjectBySlug, getAllProjects } from "@/lib/projects";
 import { RichText } from "@/components/RichText";
+import { ProjectCard } from "@/components/ProjectCard";
 import { Footer } from "@/components/Footer";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, ChevronDown } from "lucide-react";
 import { LiveLinkButton } from "@/components/LiveLinkButton";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -138,7 +139,7 @@ export default async function CaseStudyPage({ params }: Props) {
           All projects
         </Link>
 
-        <div className="grid md:grid-cols-[280px_1fr] gap-20">
+        <div className="grid md:grid-cols-[280px_minmax(0,1fr)] gap-20">
           <aside className="md:sticky md:top-28 h-fit space-y-8 border border-ink/15 p-7">
             <h1 className="font-black text-2xl md:text-3xl leading-tight tracking-tight [overflow-wrap:anywhere]">
               {project.title}
@@ -190,6 +191,21 @@ export default async function CaseStudyPage({ params }: Props) {
                   />
                 </Link>
               )}
+              {project.devtoLink && (
+                <a
+                  href={project.devtoLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Read on DEV.to about ${project.title}`}
+                  className="group flex items-center justify-between text-sm font-bold uppercase transition-colors duration-200 hover:text-ink/60"
+                >
+                  Read on DEV.to
+                  <ArrowUpRight
+                    size={16}
+                    className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  />
+                </a>
+              )}
             </div>
           </aside>
 
@@ -207,8 +223,35 @@ export default async function CaseStudyPage({ params }: Props) {
                 <RichText content={s.content!} />
               </div>
             ))}
+            {project.updates && (
+              <details className="group border-y border-ink/15">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 [&::-webkit-details-marker]:hidden focus-visible:outline-2 focus-visible:outline-offset-4">
+                  <h2 className="font-black text-2xl md:text-3xl tracking-tight">Updates</h2>
+                  <ChevronDown
+                    aria-hidden="true"
+                    size={20}
+                    className="shrink-0 motion-safe:transition-transform group-open:rotate-180"
+                  />
+                </summary>
+                <div className="pb-6">
+                  <RichText content={project.updates} nestedHeadings />
+                </div>
+              </details>
+            )}
           </div>
         </div>
+        {!!project.relatedProjects?.length && (
+          <section aria-labelledby="related-projects" className="mt-20 border-t border-ink/10 pt-12">
+            <h2 id="related-projects" className="font-black text-2xl md:text-3xl tracking-tight mb-8">
+              Related Projects
+            </h2>
+            <div className="grid md:grid-cols-3 gap-8">
+              {project.relatedProjects.map((related, index) => (
+                <ProjectCard key={related.id} project={related} index={index} animate={false} />
+              ))}
+            </div>
+          </section>
+        )}
       </main>
 
       <Footer />
