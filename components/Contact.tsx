@@ -1,7 +1,6 @@
-import { Magnetic } from "./Magnetic";
+import { ContactEmail } from "./ContactEmail";
 import { Ripple } from "./Ripple";
 import { AnimatedLink } from "./AnimatedLink";
-import Link from "next/link";
 
 export function Contact() {
   return (
@@ -18,14 +17,7 @@ export function Contact() {
         <h2 className="font-black text-5xl md:text-8xl tracking-tight mb-12">
           Let's talk.
         </h2>
-        <Magnetic>
-          <Link
-            href="mailto:ani8dar@gmail.com"
-            className="inline-block px-10 py-5 bg-ink text-white font-bold uppercase tracking-wide transition-colors duration-200 hover:bg-ink/80 active:scale-95"
-          >
-            Email me
-          </Link>
-        </Magnetic>
+        <ContactEmail />
         {/* <div className="mt-10 flex justify-center gap-8">
           <AnimatedLink
             href="https://github.com/Aniekan210"
