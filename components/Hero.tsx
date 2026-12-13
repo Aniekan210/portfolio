@@ -60,7 +60,7 @@ export function Hero() {
           </Link>
         </Magnetic>
         <Magnetic>
-          // TODO, change to /documents/resume.pdf later when resume is added with new prof email and removed phone number
+          {/* TODO, change to /documents/resume.pdf later when resume is added with new prof email and removed phone number  */}
           <Link
             href="https://drive.google.com/file/d/1JtX4msCCLc-HYQcoJDdNuFcmNqKl-5-r/view?usp=sharing"
             target="_blank"
