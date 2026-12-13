@@ -24,6 +24,7 @@ export const homepageJsonLd = {
         "https://dev.to/aniekan210",
         "https://www.instagram.com/aniekanekarika",
         "https://leetcode.com/u/Aniekan210",
+        "https://devpost.com/Aniekan210"
       ],
       address: {
         "@type": "PostalAddress",
